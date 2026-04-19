@@ -1,0 +1,15 @@
+﻿[Unit]
+Description=Repoz2 API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/repoz2-api
+ExecStart=/usr/bin/node /opt/repoz2-api/repoz2-api.mjs
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=REPOZ2_API_PORT=4302
+
+[Install]
+WantedBy=multi-user.target
